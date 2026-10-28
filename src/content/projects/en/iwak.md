@@ -9,7 +9,7 @@ order: 0
 lang: "en"
 alternateSlug: "iwak"
 personal: true
-published: false
+published: true
 ---
 
 3D card game playable in the browser, 2 to 4 players against computer opponents — no server, nothing to install. The rules run in a Web Worker and are the single authority: the page only renders a filtered view, and the AI receives that same view. It cannot cheat, by construction.

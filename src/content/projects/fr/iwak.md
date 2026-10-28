@@ -9,7 +9,7 @@ order: 0
 lang: "fr"
 alternateSlug: "iwak"
 personal: true
-published: false
+published: true
 ---
 
 Jeu de cartes en 3D, jouable dans le navigateur à 2, 3 ou 4 joueurs contre des adversaires automatiques — sans serveur ni installation. Les règles tournent dans un Web Worker et font autorité : la page n'affiche qu'une vue filtrée, et l'IA ne reçoit que cette même vue. Elle ne peut pas tricher, par construction.
