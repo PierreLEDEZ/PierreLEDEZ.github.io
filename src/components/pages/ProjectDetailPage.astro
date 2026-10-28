@@ -21,6 +21,12 @@ const altLang = getAlternateLang(lang);
 const alternateUrl = d.alternateSlug
   ? projectPath(altLang, d.alternateSlug)
   : localePath(altLang, 'projects');
+
+// A project with a live link opens it from its screenshot too, not only from the button.
+const Media = d.link ? 'a' : 'div';
+const mediaLink = d.link
+  ? { href: d.link, target: '_blank', 'aria-label': `${t(lang, 'projects.viewProject')} — ${d.title}` }
+  : {};
 ---
 
 <Base
@@ -45,13 +51,13 @@ const alternateUrl = d.alternateSlug
       </div>
 
       {d.image ? (
-        <div class="rv w-full aspect-video rounded-xl mb-7 overflow-hidden">
+        <Media class:list={['rv block w-full aspect-video rounded-xl mb-7 overflow-hidden', d.link && 'transition-opacity duration-200 hover:opacity-90']} {...mediaLink}>
           {d.image.endsWith('.webm') ? (
             <video class="w-full h-full object-contain" src={d.image} autoplay loop muted playsinline aria-label={d.title} />
           ) : (
             <img class="w-full h-full object-contain" src={d.image} alt={d.title} />
           )}
-        </div>
+        </Media>
       ) : (
         <div class="rv img-empty-gradient w-full aspect-video rounded-xl mb-7 overflow-hidden relative"></div>
       )}
