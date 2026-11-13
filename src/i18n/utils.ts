@@ -6,13 +6,17 @@ const routeMap: Record<Lang, Record<RouteId, string>> = {
     home: '/',
     skills: '/skills/',
     projects: '/projects/',
+    experience: '/experience/',
     career: '/career/',
+    contact: '/contact/',
   },
   fr: {
     home: '/',
     skills: '/skills/',
     projects: '/projets/',
+    experience: '/experiences/',
     career: '/parcours/',
+    contact: '/contact/',
   },
 };
 

@@ -43,6 +43,62 @@ const translations = {
       "Pierre Le Dez's career path: from ENIB engineering school and CERV research to software engineering at Siradel.",
     'projects.description':
       'Selected software projects by Pierre Le Dez — fullstack web, geospatial tools, AI pipelines, internal platforms.',
+
+    // --- Relevé (v2) ---
+    'nav.experience': 'experience',
+    'nav.contact': 'contact',
+    'nav.menu': 'Menu',
+    'nav.homeLabel': 'Home',
+    'theme.toggle': 'Switch between light and dark theme',
+    'lang.switch': 'Version française',
+    'map.label': 'Map',
+    'map.credit': 'Map © OpenStreetMap contributors',
+    'map.zoomIn': 'Zoom in',
+    'map.zoomOut': 'Zoom out',
+    'map.brittany': 'Brittany',
+    'map.atlantic': 'Atlantic Ocean',
+    'map.me': 'Me',
+    'map.nearBrest': 'near Brest',
+
+    'home.role': 'Software engineer in Brittany',
+    'home.linkProjects': 'View projects',
+    'home.linkExperience': 'Experience',
+    'home.linkCareer': 'Career',
+    'home.linkContact': 'Contact',
+    'home.panelLabel': 'Current position',
+    'home.panelNow': 'Currently, since',
+    'home.panelDetail': 'Read more',
+    'home.panelCareer': 'See the full career',
+    'common.close': 'Close',
+
+    'experience.title': 'Experience',
+    'experience.onMap': 'See on the map',
+    'experience.description':
+      'Professional experience of Pierre Le Dez: tech lead and software engineer at Siradel, research at CERV, internships at Orange and Imeon Energy.',
+
+    'career.kindExp': 'Experience',
+    'career.kindEdu': 'Education',
+    'career.trackExp': 'Experience',
+    'career.trackEdu': 'Education',
+    'career.railLabel': 'Career steps, on two tracks',
+    'career.detail': 'Read more',
+
+    'skills.families': 'Skill families',
+    'skills.projectOne': 'project',
+    'skills.projectMany': 'projects',
+
+    'projects.filterOne': 'project with',
+    'projects.filterMany': 'projects with',
+    'projects.showAll': 'Show all',
+    'projects.open': 'Open the project',
+    'projects.github': 'Code on GitHub',
+    'projects.screenshot': 'Screenshot of the project',
+    'projects.video': 'Video of the project',
+
+    'contact.title': 'Contact',
+    'contact.lead': 'The simplest way is to write to me. I reply from Rennes.',
+    'contact.email': 'Email',
+    'contact.description': 'Get in touch with Pierre Le Dez: email, LinkedIn and GitHub.',
   },
   fr: {
     'nav.home': 'home',
@@ -88,6 +144,62 @@ const translations = {
       "Le parcours de Pierre Le Dez : de l'école d'ingénieurs ENIB et de la recherche au CERV à l'ingénierie logicielle chez Siradel.",
     'projects.description':
       "Sélection de projets logiciels de Pierre Le Dez — web fullstack, outils géospatiaux, pipelines IA, plateformes internes.",
+
+    // --- Relevé (v2) ---
+    'nav.experience': 'expériences',
+    'nav.contact': 'contact',
+    'nav.menu': 'Menu',
+    'nav.homeLabel': 'Accueil',
+    'theme.toggle': 'Changer de thème, clair ou sombre',
+    'lang.switch': 'English version',
+    'map.label': 'Carte',
+    'map.credit': 'Carte © contributeurs OpenStreetMap',
+    'map.zoomIn': 'Zoomer',
+    'map.zoomOut': 'Dézoomer',
+    'map.brittany': 'Bretagne',
+    'map.atlantic': 'Océan Atlantique',
+    'map.me': 'Moi',
+    'map.nearBrest': 'près de Brest',
+
+    'home.role': 'Ingénieur logiciel en Bretagne',
+    'home.linkProjects': 'Voir les projets',
+    'home.linkExperience': 'Expériences',
+    'home.linkCareer': 'Parcours',
+    'home.linkContact': 'Contact',
+    'home.panelLabel': 'Poste actuel',
+    'home.panelNow': 'En ce moment, depuis',
+    'home.panelDetail': 'Lire le détail',
+    'home.panelCareer': 'Voir tout le parcours',
+    'common.close': 'Fermer',
+
+    'experience.title': 'Expériences',
+    'experience.onMap': 'Voir sur la carte',
+    'experience.description':
+      'Les expériences professionnelles de Pierre Le Dez : leader technique et ingénieur logiciel chez Siradel, recherche au CERV, stages chez Orange et Imeon Energy.',
+
+    'career.kindExp': 'Expérience',
+    'career.kindEdu': 'Formation',
+    'career.trackExp': 'Expériences',
+    'career.trackEdu': 'Formation',
+    'career.railLabel': 'Étapes du parcours, sur deux pistes',
+    'career.detail': 'Lire le détail',
+
+    'skills.families': 'Familles de compétences',
+    'skills.projectOne': 'projet',
+    'skills.projectMany': 'projets',
+
+    'projects.filterOne': 'projet avec',
+    'projects.filterMany': 'projets avec',
+    'projects.showAll': 'Tout afficher',
+    'projects.open': 'Ouvrir le projet',
+    'projects.github': 'Code sur GitHub',
+    'projects.screenshot': 'Capture du projet',
+    'projects.video': 'Vidéo du projet',
+
+    'contact.title': 'Contact',
+    'contact.lead': "Le plus simple est de m'écrire. Je réponds depuis Rennes.",
+    'contact.email': 'Email',
+    'contact.description': 'Contacter Pierre Le Dez : email, LinkedIn et GitHub.',
   },
 } as const;
 
