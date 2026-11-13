@@ -1,0 +1,87 @@
+---
+import Releve from '../../layouts/Releve.astro';
+import type { Lang } from '../../i18n/types';
+import { t, localePath, projectPath, getAlternateUrl } from '../../i18n/utils';
+import { experiences } from '../../data/experiences';
+import { getVisibleProjects, stripLangPrefix } from '../../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const all = await getVisibleProjects(lang);
+const titleOf = (slug: string) => all.find((p) => stripLangPrefix(p.slug) === slug)?.data.title;
+
+// "[text](url)" inside a bullet becomes a link; everything else is plain text.
+function rich(text: string): { text: string; href?: string }[] {
+  const out: { text: string; href?: string }[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let i = 0;
+  for (const m of text.matchAll(re)) {
+    if (m.index! > i) out.push({ text: text.slice(i, m.index) });
+    out.push({ text: m[1], href: m[2] });
+    i = m.index! + m[0].length;
+  }
+  if (i < text.length) out.push({ text: text.slice(i) });
+  return out;
+}
+---
+
+<Releve
+  title={`pld_ - ${t(lang, 'experience.title')}`}
+  section="experiences"
+  current="experience"
+  lang={lang}
+  description={t(lang, 'experience.description')}
+  alternateUrl={getAlternateUrl(lang, 'experience')}
+>
+  <section class="sec" id="s-experiences" aria-label={t(lang, 'experience.title')}>
+    <div class="xp-defile" id="xp-defile" tabindex="-1">
+      <h1>{t(lang, 'experience.title')}</h1>
+      <div class="xp-liste">
+        {experiences[lang].map((x) => {
+          const single = x.roles.length === 1;
+          const links = x.projects.map((slug) => ({ slug, title: titleOf(slug) })).filter((p) => p.title);
+          return (
+            <article class="xp" id={`xp-${x.id}`}>
+              {/* left: the period at the company, then the place (one role) or the contract (several roles, each with its own place) */}
+              <div class="xp-quand">
+                <p class="xp-dates">{x.period}</p>
+                <p class="xp-lieu">{single ? x.roles[0].place : x.contract}</p>
+              </div>
+              <div class="xp-corps">
+                <h2>{x.org}</h2>
+                {single ? (
+                  <>
+                    <h3>{x.roles[0].title}</h3>
+                    <p class="xp-org">{x.contract}</p>
+                    <ul class="xp-points">
+                      {x.roles[0].points.map((p) => <li>{rich(p).map((s) => (s.href ? <a href={s.href} target="_blank" rel="noopener">{s.text}</a> : s.text))}</li>)}
+                    </ul>
+                  </>
+                ) : (
+                  <ol class="xp-postes">
+                    {x.roles.map((r, k) => (
+                      <li class:list={['xp-poste', k === 0 && 'actuel']}>
+                        <h3>{r.title}</h3>
+                        <p class="xp-org">{r.dates}, {r.place}</p>
+                        <ul class="xp-points">
+                          {r.points.map((p) => <li>{rich(p).map((s) => (s.href ? <a href={s.href} target="_blank" rel="noopener">{s.text}</a> : s.text))}</li>)}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {x.tech.length > 0 && <p class="xp-tech">{x.tech.join(', ')}</p>}
+                <p class="xp-liens">
+                  {links.map((p) => <a href={projectPath(lang, p.slug)}>{p.title}</a>)}
+                  <a class="xp-etape" href={`${localePath(lang, 'career')}#${x.step}`}>{t(lang, 'experience.onMap')}</a>
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Releve>

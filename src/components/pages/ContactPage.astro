@@ -1,0 +1,31 @@
+---
+import Releve from '../../layouts/Releve.astro';
+import type { Lang } from '../../i18n/types';
+import { t, getAlternateUrl } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Releve
+  title={`pld_ - ${t(lang, 'contact.title')}`}
+  section="contact"
+  current="contact"
+  lang={lang}
+  description={t(lang, 'contact.description')}
+  alternateUrl={getAlternateUrl(lang, 'contact')}
+>
+  <section class="sec" id="s-contact" aria-label={t(lang, 'contact.title')}>
+    <div class="txt">
+      <h1>{t(lang, 'contact.title')}</h1>
+      <p class="bio">{t(lang, 'contact.lead')}</p>
+      <ul class="moyens">
+        <li><span>{t(lang, 'contact.email')}</span><a href="mailto:p5ledez@gmail.com">p5ledez@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://linkedin.com/in/pierre-le-dez/" target="_blank" rel="noopener">linkedin.com/in/pierre-le-dez</a></li>
+        <li><span>GitHub</span><a href="https://github.com/PierreLEDEZ" target="_blank" rel="noopener">github.com/PierreLEDEZ</a></li>
+      </ul>
+    </div>
+  </section>
+</Releve>
