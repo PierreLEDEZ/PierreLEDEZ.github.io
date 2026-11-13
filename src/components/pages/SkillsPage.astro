@@ -1,33 +1,58 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageSection from '../PageSection.astro';
-import SkillGroup from '../SkillGroup.astro';
+import Releve from '../../layouts/Releve.astro';
 import type { Lang } from '../../i18n/types';
 import { t, localePath, getAlternateUrl } from '../../i18n/utils';
 import { skills } from '../../data/skills';
+import { getVisibleProjects } from '../../lib/projects';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const data = skills[lang];
-const nbTechnologies = data.reduce((acc, { items }) => items.length + acc, 0);
+const families = skills[lang];
+const projects = await getVisibleProjects(lang);
+// A tool used in at least one published project links to the projects filtered by that tool.
+const uses = (tool: string) => projects.filter((p) => p.data.tags.includes(tool)).length;
+const projectsHref = localePath(lang, 'projects');
 ---
 
-<Base
+<Releve
   title="pld_ - Skills"
+  section="competences"
   current="skills"
   lang={lang}
   description={t(lang, 'skills.description')}
   alternateUrl={getAlternateUrl(lang, 'skills')}
 >
-  <PageSection title={t(lang, 'skills.title')}>
-    <div class="space-y-8">
-      {data.map((s, i) => <SkillGroup category={s.category} items={s.items} delay={0.7 + i * 0.08} />)}
+  <section class="sec" id="s-competences" aria-label={t(lang, 'skills.title')}>
+    <h1>{t(lang, 'skills.title')}</h1>
+    {/* One family per screen. familles.js sizes the words so that each family fills its screen. */}
+    <div class="defile" id="defile">
+      {families.map((f, i) => (
+        <section class="fam" aria-label={f.category} data-nom={f.category}>
+          <div class="tete">
+            <h2>{f.category}</h2>
+            <span>{i + 1} / {families.length}</span>
+          </div>
+          <ul class:list={['mots', f.items.length > 4 && 'deux']}>
+            {f.items.map((tool, k) => {
+              const n = uses(tool);
+              return (
+                <li style={`--i:${k}`}>
+                  {n > 0 ? (
+                    <a class="mot" data-nom={tool} href={`${projectsHref}#outil=${encodeURIComponent(tool)}`} aria-label={`${tool}, ${n} ${n > 1 ? t(lang, 'skills.projectMany') : t(lang, 'skills.projectOne')}`}>{tool}<sup>{n}</sup></a>
+                  ) : (
+                    <span class="mot sans" data-nom={tool}>{tool}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
-    <Fragment slot="status">
-      <span>{nbTechnologies} {t(lang, 'skills.technologies')}</span>
-      <a class="text-muted transition-colors duration-200 hover:text-accent" href={localePath(lang, 'home')}>{t(lang, 'skills.back')}</a>
-    </Fragment>
-  </PageSection>
-</Base>
+    <nav class="repere" id="repere" aria-label={t(lang, 'skills.families')}>
+      {families.map((f) => <a href={`#${encodeURIComponent(f.category)}`}>{f.category}</a>)}
+    </nav>
+  </section>
+</Releve>
