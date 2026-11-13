@@ -1,0 +1,119 @@
+---
+import Releve from '../../layouts/Releve.astro';
+import type { Lang } from '../../i18n/types';
+import type { CollectionEntry } from 'astro:content';
+import { t, localePath, projectPath, getAlternateLang } from '../../i18n/utils';
+import { getVisibleProjects, stripLangPrefix } from '../../lib/projects';
+import { skills } from '../../data/skills';
+
+/**
+ * The projects page and every project page share this component: the same
+ * grid of parcels, plus, on a project page, the "planche" (the opened project)
+ * laid over it. parcelles.js places and animates both.
+ */
+interface Props {
+  lang: Lang;
+  project?: CollectionEntry<'projects'>;
+}
+const { lang, project } = Astro.props;
+const projects = await getVisibleProjects(lang);
+const listHref = localePath(lang, 'projects');
+const slugOf = (p: CollectionEntry<'projects'>) => stripLangPrefix(p.slug);
+const isVideo = (src: string) => /\.(webm|mp4)$/.test(src);
+// ctx is "Siradel · 2024 · Fullstack": the parcel shows the first two parts
+const ctxParts = (ctx: string) => ctx.split(' · ');
+const firstPara = (body: string) => body.trim().split(/\n\s*\n/)[0].replace(/\s+/g, ' ');
+
+const altLang = getAlternateLang(lang);
+let title = `pld_ - ${t(lang, 'projects.title')}`;
+let description = t(lang, 'projects.description');
+let alternateUrl = localePath(altLang, 'projects');
+let Content;
+let prev, next;
+const knownSkills = new Set(skills[lang].flatMap((f) => f.items));
+if (project) {
+  const d = project.data;
+  ({ Content } = await project.render());
+  title = `pld_ — ${d.title}`;
+  const clean = project.body.trim().replace(/\s+/g, ' ');
+  description = clean.length > 200 ? clean.slice(0, 197).trimEnd() + '…' : clean;
+  alternateUrl = d.alternateSlug ? projectPath(altLang, d.alternateSlug) : alternateUrl;
+  const i = projects.findIndex((p) => p.slug === project.slug);
+  prev = projects[(i + projects.length - 1) % projects.length];
+  next = projects[(i + 1) % projects.length];
+}
+---
+
+<Releve
+  title={title}
+  section="projets"
+  current="projects"
+  lang={lang}
+  sub={project ? slugOf(project) : undefined}
+  description={description}
+  ogType={project ? 'article' : 'website'}
+  alternateUrl={alternateUrl}
+>
+  <section class="sec" id="s-projets" aria-label={t(lang, 'projects.title')}>
+    <h1>{t(lang, 'projects.title')}</h1>
+    <p class="filtre" id="filtre" hidden></p>
+    <div id="parcelles">
+      {projects.map((p) => {
+        const d = p.data;
+        const parts = ctxParts(d.ctx);
+        return (
+          <a class:list={['parcelle', d.image && 'img']} href={projectPath(lang, slugOf(p))} data-slug={slugOf(p)} data-tags={JSON.stringify(d.tags)}>
+            {d.image && (isVideo(d.image) ? <video src={`${d.image}#t=0.1`} muted loop playsinline preload="metadata" /> : <img src={d.image} alt="" decoding="async" />)}
+            <span class="t">
+              <b>{d.title}</b>
+              <span>{parts.slice(0, 2).join(', ')}</span>
+              {!d.image && <span class="ex">{firstPara(p.body)}</span>}
+            </span>
+            {!d.image && <span class="tg">{d.tags.slice(0, 4).join(', ')}</span>}
+          </a>
+        );
+      })}
+    </div>
+
+    {project && Content && (
+      <article class="planche" id="planche">
+        <a class="fermer" href={listHref}>{t(lang, 'common.close')}</a>
+        <div class:list={['corps', !project.data.image && 'sans']}>
+          {project.data.image && (
+            <figure>
+              {isVideo(project.data.image) ? (
+                <video src={project.data.image} controls autoplay muted loop playsinline aria-label={`${t(lang, 'projects.video')} ${project.data.title}`} />
+              ) : project.data.link ? (
+                <a href={project.data.link} target="_blank" aria-label={`${t(lang, 'projects.viewProject')} — ${project.data.title}`}>
+                  <img src={project.data.image} alt={`${t(lang, 'projects.screenshot')} ${project.data.title}`} />
+                </a>
+              ) : (
+                <img src={project.data.image} alt={`${t(lang, 'projects.screenshot')} ${project.data.title}`} />
+              )}
+            </figure>
+          )}
+          <div class="texte">
+            <p class="ctx">{ctxParts(project.data.ctx).join(', ')}</p>
+            <h2>{project.data.title}</h2>
+            <Content />
+            <ul class="outils">
+              {project.data.tags.map((tag) => (
+                <li>{knownSkills.has(tag) ? <a href={`${localePath(lang, 'skills')}#${encodeURIComponent(tag)}`}>{tag}</a> : tag}</li>
+              ))}
+            </ul>
+            {(project.data.link || project.data.github) && (
+              <p class="liens">
+                {project.data.link && <a class="lien" href={project.data.link} target="_blank">{t(lang, 'projects.open')}</a>}
+                {project.data.github && <a class="lien" href={project.data.github} target="_blank" rel="noopener">{t(lang, 'projects.github')}</a>}
+              </p>
+            )}
+            <p class="tourne">
+              <a href={projectPath(lang, slugOf(prev!))}>← {prev!.data.title}</a>
+              <a href={projectPath(lang, slugOf(next!))}>{next!.data.title} →</a>
+            </p>
+          </div>
+        </div>
+      </article>
+    )}
+  </section>
+</Releve>

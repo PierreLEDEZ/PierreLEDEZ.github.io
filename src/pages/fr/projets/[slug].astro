@@ -1,10 +1,10 @@
 ---
-import ProjectDetailPage from '../../../components/pages/ProjectDetailPage.astro';
+import ProjectsPage from '../../../components/pages/ProjectsPage.astro';
 import { getVisibleProjects, stripLangPrefix } from '../../../lib/projects';
 
 export async function getStaticPaths() {
-  const frProjects = await getVisibleProjects('fr');
-  return frProjects.map((p) => ({
+  const projects = await getVisibleProjects('fr');
+  return projects.map((p) => ({
     params: { slug: stripLangPrefix(p.slug) },
     props: { project: p },
   }));
@@ -12,4 +12,4 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 ---
-<ProjectDetailPage lang="fr" project={project} />
+<ProjectsPage lang="fr" project={project} />
