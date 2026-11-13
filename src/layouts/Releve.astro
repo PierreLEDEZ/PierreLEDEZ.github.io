@@ -1,0 +1,140 @@
+---
+import '../styles/releve.css';
+import type { Lang, RouteId } from '../i18n/types';
+import { t, localePath, getAlternateLang } from '../i18n/utils';
+import { releveConfig } from '../lib/releveConfig';
+
+interface Props {
+  lang: Lang;
+  /** Section id used by the scripts and the stylesheet (`data-sec` on <body>). */
+  section: 'accueil' | 'competences' | 'projets' | 'experiences' | 'parcours' | 'contact';
+  /** Route highlighted in the menu. */
+  current: RouteId;
+  /** Sub-state known at build time: the slug of an opened project. */
+  sub?: string;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  alternateUrl?: string;
+}
+const {
+  lang,
+  section,
+  current,
+  sub,
+  title = 'pld_',
+  description = t(lang, 'meta.description'),
+  ogImage = '/og.png',
+  ogType = 'website',
+  alternateUrl,
+} = Astro.props;
+
+const altLang = getAlternateLang(lang);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+// Fallback alternate: naive lang prefix swap. Pages with translated route slugs
+// (career ↔ parcours, projects ↔ projets) must pass `alternateUrl` explicitly.
+const alternatePath = alternateUrl ?? Astro.url.pathname.replace(`/${lang}/`, `/${altLang}/`);
+const alternateUrlAbs = new URL(alternatePath, Astro.site).href;
+const ogLocale = lang === 'en' ? 'en_US' : 'fr_FR';
+const ogLocaleAlt = lang === 'en' ? 'fr_FR' : 'en_US';
+
+const menu: RouteId[] = ['skills', 'projects', 'experience', 'career', 'contact'];
+const config = releveConfig(lang);
+---
+
+<!doctype html>
+<html lang={lang} data-th="l">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="alternate" hreflang={lang} href={canonicalUrl} />
+    <link rel="alternate" hreflang={altLang} href={alternateUrlAbs} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonicalUrl : alternateUrlAbs} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Pierre Le Dez" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/releve/carte-data.js" as="script" />
+
+    <script is:inline>
+      (function () {
+        var h = document.documentElement, t = null;
+        try { t = localStorage.getItem("th"); } catch (e) {}
+        h.setAttribute("data-th", t || (matchMedia("(prefers-color-scheme:dark)").matches ? "d" : "l"));
+        // tells releve.css that the scripts will take over the layout
+        h.classList.add("js");
+      })();
+    </script>
+  </head>
+  <body data-sec={section} data-sub={sub}>
+    <!-- The map and what the scripts draw around it. main.js never replaces this block when the page changes. -->
+    <div id="scene">
+      <div class="map" id="map" aria-label={t(lang, 'map.label')}>
+        <div id="glisse">
+          <div id="plan">
+            <svg id="svg" aria-hidden="true"></svg>
+            <div id="voile"><svg id="svgf" aria-hidden="true"></svg></div>
+          </div>
+        </div>
+        <div class="voile"></div>
+        <div id="over"></div>
+      </div>
+      <svg id="morph" aria-hidden="true"></svg>
+      <div class="rail" id="rail" aria-label={t(lang, 'career.railLabel')}></div>
+      <div class="card swap" id="card" aria-live="polite" hidden></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+
+    <header class="bar">
+      <a class="name" href={localePath(lang, 'home')} aria-label={t(lang, 'nav.homeLabel')}>pld_</a>
+      <nav id="menu" aria-label={t(lang, 'nav.menu')}>
+        {menu.map((id) => (
+          <a href={localePath(lang, id)} aria-current={id === current ? 'page' : undefined}>{t(lang, `nav.${id}`)}</a>
+        ))}
+        <a class="en" href={alternatePath} hreflang={altLang} lang={altLang} aria-label={t(lang, 'lang.switch')} data-reload>{altLang.toUpperCase()}</a>
+        <button id="th" type="button" aria-label={t(lang, 'theme.toggle')} title={t(lang, 'theme.toggle')}>
+          <svg class="to-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg>
+          <svg class="to-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <span>{t(lang, 'home.available')}</span>
+      <a href="https://www.openstreetmap.org/copyright">{t(lang, 'map.credit')}</a>
+      <a href="mailto:p5ledez@gmail.com">p5ledez@gmail.com</a>
+    </footer>
+
+    <script is:inline type="application/json" id="rl-config" set:html={JSON.stringify(config)} />
+    <script>
+      import '../scripts/releve/main.js';
+    </script>
+  </body>
+</html>
