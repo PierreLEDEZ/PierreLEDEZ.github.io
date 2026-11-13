@@ -41,12 +41,3 @@ export function getAlternateUrl(lang: Lang, routeId: RouteId): string {
   const alt = getAlternateLang(lang);
   return localePath(alt, routeId);
 }
-
-export function getNavLinks(lang: Lang) {
-  const ids: RouteId[] = ['home', 'skills', 'projects', 'career'];
-  return ids.map((id) => ({
-    id,
-    href: localePath(lang, id),
-    label: t(lang, `nav.${id}` as TranslationKey),
-  }));
-}
