@@ -13,6 +13,10 @@ const projects = defineCollection({
     lang: z.enum(['en', 'fr']),
     alternateSlug: z.string().optional().default(''),
     personal: z.boolean().optional().default(false),
+    // Forces the parcel's size in the projects grid: "wide" (2 columns), "tall"
+    // (2 rows) or "small" (1 cell). Without it, parcelles.js alternates wide/tall
+    // for projects with an image. Write the same value in both languages.
+    shape: z.enum(['wide', 'tall', 'small']).optional(),
     // Set to false to hide a project from the site entirely (list + detail
     // page). Coupled across languages via alternateSlug — see src/lib/projects.ts.
     published: z.boolean().optional().default(true),

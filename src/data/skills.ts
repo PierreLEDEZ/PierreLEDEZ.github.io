@@ -22,7 +22,7 @@ export const skills: Record<Lang, SkillGroup[]> = {
     },
     {
       category: 'GIS & Geomatics',
-      items: ['OpenLayers', 'GDAL / OGR', 'Geopandas'],
+      items: ['OpenLayers', 'MapLibre', 'GDAL / OGR', 'Geopandas', 'Shapely', 'Rasterio'],
     },
     {
       category: 'Infrastructure',
@@ -45,7 +45,7 @@ export const skills: Record<Lang, SkillGroup[]> = {
     },
     {
       category: 'SIG & Géomatique',
-      items: ['OpenLayers', 'GDAL / OGR', 'Geopandas'],
+      items: ['OpenLayers', 'MapLibre', 'GDAL / OGR', 'Geopandas', 'Shapely', 'Rasterio'],
     },
     {
       category: 'Infrastructure',

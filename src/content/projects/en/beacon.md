@@ -5,7 +5,7 @@ tags: ["Rust", "Tauri", "TypeScript", "WSL", "Vite"]
 github: ""
 link: ""
 image: ""
-order: 1
+order: 4
 lang: "en"
 alternateSlug: "beacon"
 personal: true

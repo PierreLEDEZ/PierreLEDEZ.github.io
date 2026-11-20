@@ -5,7 +5,7 @@ tags: ["Python", "CLI", "Data Analysis"]
 github: ""
 link: ""
 image: ""
-order: 3
+order: 6
 lang: "en"
 alternateSlug: "ccanalyzer"
 personal: true

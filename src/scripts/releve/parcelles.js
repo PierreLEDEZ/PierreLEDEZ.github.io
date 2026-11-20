@@ -17,7 +17,7 @@ export function Parcelles(map, cfg, go) {
   function monter() {
     sec = $('s-projets'); wrap = $('parcelles'); planche = $('planche'); filtre = $('filtre');
     tiles = Array.prototype.slice.call(wrap.querySelectorAll('.parcelle'));
-    P = tiles.map(function (a) { return { slug: a.dataset.slug, tags: JSON.parse(a.dataset.tags || '[]'), image: a.classList.contains('img') }; });
+    P = tiles.map(function (a) { return { slug: a.dataset.slug, tags: JSON.parse(a.dataset.tags || '[]'), image: a.classList.contains('img'), shape: a.dataset.shape || '' }; });
   }
 
   // ---- les bâtiments réels du quartier ----
@@ -67,6 +67,7 @@ export function Parcelles(map, cfg, go) {
 
   // ---- le plan parcellaire : 4 colonnes ; un projet qui a une image occupe deux cases, les autres une ----
   // Les projets à deux cases alternent : couché (deux colonnes), debout (deux rangs), couché, debout…
+  // Un projet peut forcer sa forme (champ « shape » : wide, tall ou small), avec ou sans image.
   // Jamais deux couchés sur le même rang, et ils se posent tantôt à gauche, tantôt à droite. Les cases restées libres
   // sont prises par les projets à une case qui suivent : l'ordre peut donc bouger d'un cran.
   // Le nombre de rangs suit le nombre de projets. Jusqu'à trois rangs, tout tient dans l'écran ; au-delà, la zone défile
@@ -79,12 +80,14 @@ export function Parcelles(map, cfg, go) {
     function poser(r, c, w, h) { for (var y = 0; y < h; y++) { pris[r + y] = pris[r + y] || []; for (var x = 0; x < w; x++) pris[r + y][c + x] = true; } rows = Math.max(rows, r + h); return { r: r, c: c, w: w, h: h }; }
     var place = P.map(function (p) {
       var r, c;
-      if (p.image && nImages++ % 2 === 0) {
+      // la forme : celle que le projet force (data-shape), sinon l'alternance. Un projet forcé ne compte pas dans l'alternance.
+      var forme = p.shape || (p.image ? (nImages++ % 2 === 0 ? 'wide' : 'tall') : 'small');
+      if (forme === 'wide') {
         // couché : premier rang sans autre couché, à gauche puis à droite en alternance
         var cotes = nCouches++ % 2 ? [COLS - 2, 0] : [0, COLS - 2];
         for (r = 0; ; r++) { if (couche[r]) continue; for (c = 0; c < 2; c++) if (libre(r, cotes[c], 2, 1)) { couche[r] = true; return poser(r, cotes[c], 2, 1); } }
       }
-      var h = p.image ? 2 : 1;   // debout, ou une seule case
+      var h = forme === 'tall' ? 2 : 1;   // debout, ou une seule case
       for (r = 0; ; r++) for (c = 0; c < COLS; c++) if (libre(r, c, 1, h)) return poser(r, c, 1, h);
     });
     rows = Math.max(VISIBLES, rows);

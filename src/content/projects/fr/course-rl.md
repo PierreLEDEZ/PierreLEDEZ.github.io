@@ -5,7 +5,8 @@ tags: ["Python", "NumPy", "Pygame", "Neural Network", "Genetic Algorithm"]
 github: ""
 link: ""
 image: "/images/projects/course-rl.webm"
-order: 6
+order: 9
+shape: "tall"
 lang: "fr"
 alternateSlug: "rl-racing"
 personal: true

@@ -5,7 +5,7 @@ tags: ["Go", "Bubble Tea", "Lip Gloss", "SQLite", "TUI"]
 github: ""
 link: ""
 image: "/images/projects/pulse.png"
-order: 2
+order: 5
 lang: "fr"
 alternateSlug: "pulse"
 personal: true

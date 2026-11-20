@@ -5,7 +5,7 @@ tags: ["Go", "Bubble Tea", "PostgreSQL", "MySQL", "SQLite", "TUI"]
 github: ""
 link: ""
 image: "/images/projects/lazysql.png"
-order: 4
+order: 7
 lang: "fr"
 alternateSlug: "lazysql"
 personal: true

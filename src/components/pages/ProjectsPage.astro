@@ -62,7 +62,7 @@ if (project) {
         const d = p.data;
         const parts = ctxParts(d.ctx);
         return (
-          <a class:list={['parcelle', d.image && 'img']} href={projectPath(lang, slugOf(p))} data-slug={slugOf(p)} data-tags={JSON.stringify(d.tags)}>
+          <a class:list={['parcelle', d.image && 'img']} href={projectPath(lang, slugOf(p))} data-slug={slugOf(p)} data-tags={JSON.stringify(d.tags)} data-shape={d.shape}>
             {d.image && (isVideo(d.image) ? <video src={`${d.image}#t=0.1`} muted loop playsinline preload="metadata" /> : <img src={d.image} alt="" decoding="async" />)}
             <span class="t">
               <b>{d.title}</b>
