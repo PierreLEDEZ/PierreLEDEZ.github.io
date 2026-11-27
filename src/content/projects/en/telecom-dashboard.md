@@ -5,7 +5,7 @@ tags: ["Python", "Flask", "Angular", "PostgreSQL", "PostGIS"]
 github: ""
 link: ""
 image: ""
-order: 12
+order: 13
 lang: "en"
 alternateSlug: "dashboard-telecom"
 ---

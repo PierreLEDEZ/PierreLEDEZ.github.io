@@ -5,7 +5,7 @@ tags: ["Python", "Keras", "OpenCV", "Cython", "Flask", "React"]
 github: ""
 link: ""
 image: ""
-order: 13
+order: 14
 lang: "fr"
 alternateSlug: "activity-recognition"
 ---
